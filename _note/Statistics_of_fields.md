@@ -20,6 +20,8 @@ The book adopts a distinctly modern perspective and is particularly well suited 
 ## Notes (PDF)
 
 - [Statistical Fields: A Phenomenological Introduction](/files/notes/Stat_Field.pdf)
+- [Fluctuations]((/files/notes/Fluc.pdf))
+- [Scaling Hypothesis and Renormalization Ideas]((/files/notes/Sca.pdf))
 
 
 This page is still under construction. Stay tuned.
