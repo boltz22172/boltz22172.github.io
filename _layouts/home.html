@@ -1,0 +1,37 @@
+---
+layout: default
+---
+
+{% assign author = site.author %}
+{% assign photo = page.photo | default: author.avatar %}
+
+<div id="main" class="home" role="main">
+
+  <section class="home__intro">
+    <h1 class="home__name">{{ author.name }}</h1>
+    <div class="home__body">
+      <div class="home__text">
+        {{ content }}
+        <ul class="home__links" aria-label="Contact">
+          {% include author-links.html %}
+        </ul>
+      </div>
+      <img class="home__photo" src="{{ photo | prepend: '/images/' | relative_url }}" width="210" height="210" alt="{{ author.name }}" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__label">Education</h2>
+    <div class="section__cards">
+      {% for item in site.data.education %}
+      <div class="card" style="--art: {{ item.color }}; --art-dark: {{ item.color_dark }};">
+        <div class="card__art">{% include art/{{ item.art }} %}</div>
+        <h3 class="card__title">{{ item.school }}</h3>
+        <p class="card__line">{{ item.degree }}</p>
+        <p class="card__line card__date">{{ item.dates }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>

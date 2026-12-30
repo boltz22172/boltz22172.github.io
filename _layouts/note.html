@@ -1,0 +1,25 @@
+---
+layout: default
+---
+
+{% comment %}
+  One set of notes. Front matter of a file in _note:
+  title, excerpt and written (when) are the three lines of its card; art, color and color_dark its drawing;
+  about is the opening paragraph and picture a photo next to the text (all but the title are optional).
+{% endcomment %}
+<div id="main" role="main">
+  <article class="page note">
+    {% assign post = page %}{% include note-card.html head=true %}
+    <div class="note__body{% if page.picture %} note__body--picture{% endif %}">
+      <div class="note__text">
+        {% if page.about %}<p class="note__about">{{ page.about }}</p>{% endif %}
+        {{ content }}
+        <p class="note__terms">
+          <span>These notes may contain mistakes; <a href="mailto:{{ site.author.email }}">corrections</a> are welcome.</span>
+          {% include note-license.html %}
+        </p>
+      </div>
+      {% if page.picture %}<img class="note__picture" src="{{ page.picture | prepend: '/images/notes_images/' | relative_url }}" width="240" alt="">{% endif %}
+    </div>
+  </article>
+</div>

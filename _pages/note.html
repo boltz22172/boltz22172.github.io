@@ -2,19 +2,36 @@
 layout: archive
 title: "Notes"
 permalink: /note/
-author_profile: true
+author_profile: false
 ---
 
-{% include base_path %}
+<p class="lead">These are my personal working notes rather than formal publications.</p>
 
-{% for post in site.note reversed %}
-  {% include archive-single.html %}
+{% comment %}
+  Every file in _note is listed here, the newest first. `written: "Fall 2025"` in a note gives its place; within a
+  year the order is Spring, Summer, Fall, Winter. `group: Beyond Physics` moves a note out of the first group.
+{% endcomment %}
+{% capture order %}{% for post in site.note %}{% assign when = post.written | split: " " %}{{ when[1] }}{{ "1Spring 2Summer 3Fall 4Winter" | split: when[0] | first | slice: -1 }} {{ post.url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
+{% assign order = order | split: "|" | sort | reverse %}
+{% assign groups = "Physics|Beyond Physics" | split: "|" %}
+{% for group in groups %}
+<section class="section">
+  <h2 class="section__label">{{ group }}</h2>
+  <div class="section__cards">
+    {% for entry in order %}
+      {% assign url = entry | split: " /" | last | prepend: "/" %}
+      {% assign post = site.note | where: "url", url | first %}
+      {% assign post_group = post.group | default: groups.first %}
+      {% if post_group == group %}{% include note-card.html %}{% endif %}
+    {% endfor %}
+  </div>
+</section>
 {% endfor %}
 
-<div style="border: 1px solid #9ca3af; background: #f3f4f6; color: #111827; padding: 12px 14px; border-radius: 8px; margin: 0 0 18px 0; font-size: 0.95em; line-height: 1.55;">
-  <strong>Disclaimer.</strong><br>
-  These notes are my personal working notes. If you find them useful, I would be very happy! Feel free to <a href="mailto:wangtristan127@gmail.com">email me</a> for discussion.<br>
-  Please note that these notes may contain <strong>mistakes</strong>, including (but not limited to) typos, calculation errors, or factual errors. Although I strive to be accurate, these are notes rather than formal publications. If you notice any issues, I would appreciate it if you could let me know.<br><br>
-  © 2026 Tristan Wang. Licensed under <strong>CC BY-NC-ND 4.0</strong>.<br>
-  You may share the notes with attribution for non-commercial purposes, but you may not modify them or redistribute modified versions. Commercial use is not permitted.
-</div>
+<section class="section section--text" id="disclaimer">
+  <h2 class="section__label">Disclaimer</h2>
+  <div class="section__text">
+    <p>I strive to be accurate, but the notes may contain mistakes, including typos, calculation errors, or factual errors. If you notice any, I would appreciate it if you could let me know. And if you find the notes useful, I would be very happy! Feel free to <a href="mailto:{{ site.author.email }}">email me</a> for discussion.</p>
+    <p>{% include note-license.html text="© 2026 Tristan Wang, licensed under " %}. You may share the notes with attribution for non-commercial purposes, but you may not distribute modified versions or use them commercially.</p>
+  </div>
+</section>

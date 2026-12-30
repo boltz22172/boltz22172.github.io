@@ -1,0 +1,994 @@
+/* ==========================================================================
+   SITE LOOK - everything that differs from the stock template
+   ========================================================================== */
+
+$page-width  : 1000px;
+$page-margin : 32px;
+
+/* two voices: Figtree for names, labels and numbers, Georgia for sentences that introduce or explain */
+$serif       : Georgia, "Times New Roman", serif;
+
+/* Typeface: Figtree, served from this site (license in assets/fonts) */
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-italic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+body {
+  padding-top: 3.5rem;      /* the height of the menu: nothing moves when the script measures it */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* a frame around what the keyboard has reached, none after a click */
+a:focus,
+button:focus {
+  outline: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Page frame: menu, content and footer share one width
+   ========================================================================== */
+
+#main,
+.masthead__inner-wrap,
+.page__footer footer {
+  box-sizing: border-box;
+  max-width: $page-width + 2 * $page-margin;
+  padding-left: $page-margin;
+  padding-right: $page-margin;
+}
+
+/* pages without the sidebar use the full width */
+#main > .archive:first-child,
+#main > .page:first-child {
+  float: none;
+  width: 100%;
+  margin-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Menu */
+.masthead__menu-item--lg {
+  padding-right: 0;
+  font-weight: inherit;
+}
+
+.greedy-nav .visible-links li:first-child {
+  font-weight: inherit;
+}
+
+.greedy-nav .visible-links a:before {
+  display: none;
+}
+
+.masthead__menu-item.selected a,
+.masthead__menu-item.selected a:hover {
+  color: var(--global-text-color);
+  font-weight: 600;
+  border-bottom: 0;
+  pointer-events: auto;     /* also from a page below it back to the list */
+  cursor: pointer;
+}
+
+/* every entry is as wide as when it is selected: nothing moves from page to page */
+.masthead__menu-item a[data-title]::after {
+  content: attr(data-title);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 600;
+  visibility: hidden;
+}
+
+@include breakpoint($large) {
+  #theme-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+  }
+}
+
+/* sun and moon as line drawings */
+#theme-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html:not([data-theme="dark"]) #theme-toggle .moon,
+html[data-theme="dark"] #theme-toggle .sun {
+  display: none;
+}
+
+/* Footer */
+.page__footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--global-text-color-light);
+}
+
+/* Home page
+   ========================================================================== */
+
+.home__intro {
+  padding-top: 40px;
+}
+
+.home__name {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.home__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  column-gap: 72px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+.home__text {
+  font-size: 18px;
+  line-height: 1.65;
+
+  p {
+    margin: 0 0 1em;
+  }
+}
+
+/* links inside running text: same colour as the text, thin pale underline */
+.home__text p a,
+.card__links a,
+.section__text a,
+.note__text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--global-link-color);
+    text-decoration-color: currentColor;
+  }
+}
+
+.home__photo {
+  display: block;
+  width: 210px;
+  height: 210px;
+  margin-top: 8px;      /* level with the first line of text */
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.home__links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 28px 0 0 -2px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0 30px 0 0;
+  }
+
+  .icon-pad-right {
+    margin-right: 7px;
+    padding-right: 0;
+  }
+
+  a {
+    color: var(--global-text-color-light);
+    font-size: 17px;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-link-color);
+    }
+  }
+}
+
+/* Sections and cards (Education, Publications, Notes)
+   ========================================================================== */
+
+.page__title {
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+
+  & + .section {
+    margin-top: 36px;
+  }
+}
+
+/* a sentence that opens a page */
+.lead {
+  margin: 10px 0 0;
+  font-family: $serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--global-text-color-light);
+
+  & + .section {
+    margin-top: 36px;
+  }
+}
+
+/* title on the left, cards on the right */
+.section {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  margin-top: 56px;
+}
+
+.section__label {
+  margin: 0;
+  padding-top: 23px;     /* on one line with the title of the first card */
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--global-text-color-light);
+}
+
+.section__cards {
+  display: grid;
+  grid-gap: 16px;
+}
+
+.card {
+  position: relative;
+  min-height: 136px;
+  box-sizing: border-box;
+  padding: 22px 28px;
+  overflow: hidden;
+  background: var(--card-background);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.card__title,
+.card__line,
+.card__text {
+  max-width: 556px;     /* keeps long titles clear of the drawing */
+}
+
+.card__title {
+  position: relative;
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 26px;
+}
+
+.card__line {
+  position: relative;
+  margin: 0;
+  font-size: 17px;
+  line-height: 30px;
+  color: var(--global-text-color-light);
+}
+
+.card__title a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent, var(--global-link-color));
+    text-decoration: none;
+  }
+}
+
+.card__links a {
+  margin-right: 20px;
+}
+
+.card__text {
+  position: relative;
+  margin: 12px 0 0;
+  font-family: $serif;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--global-text-color-light);
+}
+
+/* the whole card leads to the page named in its title */
+.card--link {
+  transition: box-shadow 0.2s;
+
+  .card__art {
+    transition: opacity 0.2s;
+  }
+
+  &:hover {
+    box-shadow: var(--card-shadow-hover);
+
+    .card__art {
+      opacity: 0.85;
+    }
+  }
+
+  .card__title {
+    position: static;
+  }
+
+  .card__title a::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 16px;
+  }
+
+  .card__title a:focus-visible {
+    outline: 0;
+
+    &::after {
+      outline: 2px solid var(--accent, var(--global-link-color));
+      outline-offset: -2px;
+    }
+  }
+}
+
+/* the same card, larger, opens the page it leads to */
+.card--head {
+  min-height: 170px;     /* as high as the drawing */
+  padding: 33px 36px;
+
+  .card__title {
+    margin-bottom: 8px;
+    font-size: 28px;
+    letter-spacing: -0.015em;
+    line-height: 36px;
+  }
+
+  .card__art {
+    transform: scale(1.25);
+    transform-origin: 100% 100%;
+  }
+}
+
+/* links of their own stay above that area */
+.card--link .card__links a {
+  position: relative;
+  z-index: 2;
+}
+
+.card__intro {
+  font-family: $serif;
+  font-size: 16.5px;
+}
+
+.card__date {
+  font-size: 14px;
+}
+
+.card__action {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--accent);
+
+  &::after {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 7px;
+    transition: transform 0.2s;
+  }
+}
+
+.card--link:hover .card__action::after {
+  transform: translateX(4px);
+}
+
+/* closing words of a page: same grid, no card */
+.section--text .section__label {
+  padding-top: 0;
+}
+
+.section__text {
+  max-width: 640px;
+  font-family: $serif;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--global-text-color-light);
+
+  p {
+    margin: 0 0 0.8em;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* the Creative Commons marks and the name of the licence */
+.license a {
+  font-family: $sans-serif;
+  font-size: 0.95em;
+}
+
+.license__icons,
+.license a {
+  white-space: nowrap;
+}
+
+.license__icons {
+  margin-right: 5px;
+
+  i {
+    margin-right: 3px;
+  }
+}
+
+/* the colour given with an entry (--art, --art-dark), in the version for the theme */
+[style*="--art"] {
+  --accent: var(--art);
+}
+
+html[data-theme="dark"] [style*="--art"] {
+  --accent: var(--art-dark);
+}
+
+/* line drawings (_includes/art) in that colour */
+.card__art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: var(--accent, var(--global-base-color));
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px);
+  mask-image: linear-gradient(90deg, transparent, #000 56px);
+
+  svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .p { fill: var(--card-background); }
+  .n { stroke-width: 0.8; opacity: 0.6; }
+  .s { stroke-width: 1.1; opacity: 0.8; }
+  .t { fill: currentColor; stroke: none; opacity: 0.14; }
+  .d { fill: currentColor; stroke: none; opacity: 0.8; }
+  .l { stroke-width: 0.75; }
+  .g { fill: currentColor; stroke: none; }
+  .r { fill: var(--card-background); stroke-width: 0.9; }
+  .b { stroke-width: 1.9; }
+}
+
+/* a paper's drawing: thin lattice, strong dimers */
+.card--paper .card__art,
+.card--paper:hover .card__art {
+  opacity: 1;
+
+  .n { stroke: var(--lattice); opacity: 0.75; }
+  .b { stroke-width: 4; opacity: 1; }
+  .ring { transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
+}
+
+/* three dimers around one hexagon turn on to its other three sides */
+.card--paper:hover .ring {
+  transform: rotate(60deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--paper .card__art .ring {
+    transition: none;
+  }
+}
+
+:root {
+  --card-background: #ffffff;
+  --lattice: #9fb0ab;       /* kagome bonds, on the card and in the window */
+  --card-shadow: 0 0 0 1px rgba(23, 33, 31, 0.05), 0 8px 24px rgba(23, 33, 31, 0.06);
+  --card-shadow-hover: 0 0 0 1px rgba(23, 33, 31, 0.09), 0 10px 30px rgba(23, 33, 31, 0.11);
+  --underline: rgba(11, 117, 122, 0.42);
+}
+
+html[data-theme="dark"] {
+  --card-background: #1a211f;
+  --lattice: #5f6e6a;
+  --card-shadow: 0 0 0 1px rgba(231, 238, 236, 0.07);
+  --card-shadow-hover: 0 0 0 1px rgba(231, 238, 236, 0.2);
+  --underline: rgba(111, 211, 203, 0.5);
+
+  .card:not(.card--paper) .card__art {
+    opacity: 0.7;
+  }
+
+  .card--link:not(.card--paper):hover .card__art {
+    opacity: 1;
+  }
+}
+
+/* The page of a paper: a window with a dimer covering (assets/js/dimers.js)
+   ========================================================================== */
+
+.paper__about {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 10px 0 28px;
+  color: var(--global-text-color-light);
+
+  p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 30px;
+  }
+
+  p:first-child {
+    margin-right: 28px;                /* the links go below before they touch the names */
+  }
+
+  .card__links a:last-child {
+    margin-right: 0;
+  }
+}
+
+.dimers {
+  --dimer: var(--accent);
+  --track: #cfd9d7;
+  --groove: #edf1f0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 570px;
+  min-height: 440px;
+  max-height: calc(100vh - 273px);     /* room for the title above and the first line of the caption below */
+  overflow: hidden;
+  background: var(--card-background);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+
+  canvas {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    outline: 0;
+    $sheet: linear-gradient(transparent, #000 var(--fade, 0px), #000 calc(100% - 1.6 * var(--fade, 0px)), transparent calc(100% - 0.3 * var(--fade, 0px)));   // the flat sheet goes on above and below
+    -webkit-mask-image: $sheet;
+    mask-image: $sheet;
+  }
+}
+
+.paper__caption {
+  max-width: 640px;
+  margin: 24px 0 0;
+  font-family: $serif;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--global-text-color-light);
+}
+
+.dimers canvas:focus-visible + .dimers__panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px var(--dimer);
+  pointer-events: none;
+}
+
+/* only the sentence that it needs JavaScript */
+.no-js .dimers {
+  height: auto;
+  min-height: 0;
+  padding-top: 20px;
+
+  canvas,
+  .dimers__controls {
+    display: none;
+  }
+}
+
+.dimers__panel {
+  flex: none;
+  padding: 0 28px 20px;
+}
+
+.dimers__words {
+  min-height: 26px;
+  margin: 0 0 12px;
+  font-family: $serif;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--global-text-color-light);
+
+  b {
+    margin-right: 10px;
+    font-family: $global-font-family;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;      /* the sentence stays put while the number counts */
+    color: var(--global-text-color);
+  }
+
+  sup,
+  sub {
+    font-size: 0.7em;
+    line-height: 0;
+  }
+}
+
+.dimers__controls {
+  display: flex;
+  align-items: center;
+}
+
+.dimers button {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--dimer);
+    outline-offset: 1px;
+  }
+}
+
+.dimers .dimers__play {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0 11px 0 -13px;
+  color: var(--dimer);
+  border-radius: 50%;
+
+  svg {
+    display: block;
+    margin: 8px;
+    fill: currentColor;
+  }
+
+  path {
+    display: none;
+  }
+
+  .again {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &[data-state="play"] .play,
+  &[data-state="pause"] .pause,
+  &[data-state="again"] .again {
+    display: block;
+  }
+}
+
+.dimers__time {
+  position: relative;
+  flex: 1;
+  height: 28px;
+
+  /* one piece for every strip */
+  span {
+    position: absolute;
+    top: 13px;
+    right: 6px;
+    left: 6px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--dimer) var(--done, 0%), var(--track) 0);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0, #000 calc(100% / var(--strips, 11) - 3px), transparent 0, transparent calc(100% / var(--strips, 11)));
+    mask: repeating-linear-gradient(90deg, #000 0, #000 calc(100% / var(--strips, 11) - 3px), transparent 0, transparent calc(100% / var(--strips, 11)));
+  }
+
+  input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  @mixin thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--dimer);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--card-background);
+  }
+
+  input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    @include thumb;
+  }
+
+  input::-moz-range-thumb {
+    @include thumb;
+  }
+
+  input:focus-visible {
+    outline: 0;
+
+    &::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--card-background), 0 0 0 5px var(--dimer); }
+    &::-moz-range-thumb { box-shadow: 0 0 0 3px var(--card-background), 0 0 0 5px var(--dimer); }
+  }
+}
+
+.dimers__view {
+  flex: none;
+  display: flex;
+  margin-left: 24px;
+  padding: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 28px;
+  color: var(--global-text-color-light);
+  background: var(--groove);
+  border-radius: 17px;
+
+  button {
+    padding: 0 14px;
+    border-radius: 14px;
+  }
+
+  button[aria-pressed="true"] {
+    color: var(--global-text-color);
+    background: var(--card-background);
+    box-shadow: 0 0 0 1px rgba(23, 33, 31, 0.06), 0 1px 3px rgba(23, 33, 31, 0.12);
+  }
+}
+
+/* U with an index above and one below */
+.gate {
+  display: inline-flex;
+  font-style: normal;
+
+  i + i {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 18px;
+    margin: 4px 0 0 1px;
+    font-style: normal;
+  }
+
+  sup,
+  sub {
+    position: static;
+    height: 9px;
+    line-height: 9px;
+  }
+}
+
+html[data-theme="dark"] .dimers {
+  --track: #3b4744;
+  --groove: var(--global-bg-color);
+}
+
+/* One set of notes: its card, then text and PDFs
+   ========================================================================== */
+
+.note__body {
+  margin-top: 36px;
+}
+
+/* with a photo on the right */
+.note__body--picture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  column-gap: 72px;
+  align-items: start;
+}
+
+.note__text {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.65;
+
+  p {
+    margin: 0 0 1em;
+  }
+
+  h2 {
+    margin: 40px 0 16px;
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 26px;
+  }
+
+  /* the list of PDFs is a card */
+  ul {
+    margin: 0 0 24px;
+    padding: 16px 28px;
+    list-style: none;
+    background: var(--card-background);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+  }
+
+  ul:has(li:nth-child(7)) {
+    columns: 2;
+  }
+
+  li {
+    margin: 0;
+    padding: 5px 0;
+    font-size: 17px;
+    line-height: 28px;
+    break-inside: avoid;
+  }
+
+  li a {
+    text-decoration: none;
+  }
+}
+
+.note__text .note__about {
+  font-family: $serif;
+  color: var(--global-text-color-light);
+}
+
+.note__text .note__terms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 24px 0 0;
+  font-family: $serif;
+  font-size: 15.5px;
+  color: var(--global-text-color-light);
+}
+
+.note__picture {
+  display: block;
+  width: 240px;
+  margin-top: 8px;      /* level with the first line of text */
+  border-radius: 16px;
+}
+
+.note__photo {
+  display: block;
+  max-width: 420px;
+  margin: 32px 0;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  & + .note__terms {
+    margin-top: 48px;
+  }
+
+  figcaption {
+    margin: 12px 0 0;
+    font-family: $serif;
+    font-size: 15.5px;
+    color: var(--global-text-color-light);
+  }
+}
+
+/* the drawing of a paper is wide: keep the summary clear of it */
+@media (min-width: 1064px) {
+  .card--paper .card__text {
+    max-width: 520px;
+  }
+}
+
+/* narrow windows: no room for the drawings */
+@media (max-width: 1063px) {
+  .card__art {
+    display: none;
+  }
+}
+
+/* always room for the longest text, so that the picture stays where it is */
+@each $width, $lines in (1010px: 2, 580px: 3, 430px: 4, 360px: 5) {
+  @media (max-width: $width) {
+    .dimers__words {
+      min-height: 26px * $lines;
+    }
+  }
+}
+
+@include breakpoint(max-width $medium) {
+  .section {
+    display: block;
+  }
+
+  .section__label {
+    padding: 0 0 14px;
+  }
+
+  .home__name {
+    font-size: 36px;
+  }
+
+  .dimers {
+    height: 500px;
+    max-height: none;
+  }
+
+  .dimers__controls {
+    flex-wrap: wrap;
+  }
+
+  .dimers__view {
+    width: 100%;
+    margin: 12px 0 0;
+
+    button {
+      flex: 1;
+    }
+  }
+
+  .home__body {
+    display: block;
+  }
+
+  .home__photo {
+    margin-top: 28px;
+  }
+
+  .note__body--picture {
+    display: block;
+  }
+
+  .note__picture {
+    margin-top: 32px;
+  }
+}

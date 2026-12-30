@@ -1,0 +1,8 @@
+{% comment %} One set of notes as a card; expects it in `post`. With `head=true` it opens the page of these notes, otherwise it links there. {% endcomment %}
+{% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+<div class="card {% if include.head %}card--head{% else %}card--link{% endif %}"{% if post.color %} style="--art: {{ post.color }}; --art-dark: {{ post.color_dark | default: post.color }};"{% endif %}>
+  {% if post.art %}<div class="card__art">{% include art/{{ post.art }} %}</div>{% endif %}
+  {% if include.head %}<h1 class="card__title">{{ title }}</h1>{% else %}<h3 class="card__title"><a href="{{ post.url | relative_url }}">{{ title }}</a></h3>{% endif %}
+  {% if post.excerpt %}<p class="card__line card__intro">{{ post.excerpt | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif %}
+  {% if post.written %}<p class="card__line card__date">Written in {{ post.written }}</p>{% endif %}
+</div>

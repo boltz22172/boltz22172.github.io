@@ -1,0 +1,9 @@
+{% comment %} One paper as a card that leads to its page; expects the paper in `post`. `action` in its front matter says what waits there. {% endcomment %}
+<article class="card card--link card--paper"{% if post.color %} style="--art: {{ post.color }}; --art-dark: {{ post.color_dark | default: post.color }};"{% endif %}>
+  {% if post.art %}<div class="card__art">{% include art/{{ post.art }} %}</div>{% endif %}
+  <h3 class="card__title"><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></h3>
+  {% if post.authors %}<p class="card__line">{{ post.authors }}</p>{% endif %}
+  <p class="card__line card__links">{% include publication-links.html post=post %}</p>
+  {% if post.excerpt %}<p class="card__text">{{ post.excerpt | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif %}
+  {% if post.action %}<p class="card__action" aria-hidden="true">{{ post.action }}</p>{% endif %}
+</article>

@@ -1,0 +1,41 @@
+---
+layout: default
+---
+
+{% comment %}
+  The page of a paper as a window to play with: assets/js/dimers.js draws the covering and explains the physics.
+  Title, authors, venue, doi, arxiv, color and caption come from the front matter of the paper in _publications.
+{% endcomment %}
+<div id="main" role="main">
+  <article class="page paper">
+    <h1 class="page__title">{{ page.title }}</h1>
+    <div class="paper__about">
+      <p>{{ page.authors }}</p>
+      <p class="card__links">{% include publication-links.html post=page %}</p>
+    </div>
+
+    <div class="dimers" data-dimers data-strips="11" data-rows="20" style="--art: {{ page.color }}; --art-dark: {{ page.color_dark }};">
+      <canvas style="width: 100%" tabindex="0" role="application" aria-label="A kagome dimer covering on a cylinder, which can be joined into a torus. Arrow keys choose a hexagon; Enter shifts the dimers on the loop around it by one bond." aria-describedby="dimers-words"></canvas>
+      <div class="dimers__panel">
+        <p class="dimers__words" id="dimers-words" aria-live="polite"><noscript>This window needs JavaScript.</noscript></p>
+        <div class="dimers__controls">
+          <button class="dimers__play" type="button" data-state="play" aria-label="Grow the covering">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path class="play" d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1l-11-6.8a.6.6 0 0 0-.9.5z"/>
+              <path class="pause" d="M8 5h2.4v14H8zM13.6 5H16v14h-2.4z"/>
+              <path class="again" d="M19.5 12a7.5 7.5 0 1 1-7.5-7.5c2.1 0 4.1.83 5.6 2.28L19.5 8.7M19.5 4.5v4.2h-4.2"/>
+            </svg>
+          </button>
+          <div class="dimers__time"><span></span><input type="range" min="0" max="44" step="0.01" value="0" aria-label="Growth"></div>
+          <div class="dimers__view" role="group" aria-label="Shape">
+            <button type="button" value="flat" aria-pressed="false">Flat</button>
+            <button type="button" value="cylinder" aria-pressed="true">Cylinder</button>
+            <button type="button" value="torus" aria-pressed="false">Torus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if page.caption %}<p class="paper__caption">{{ page.caption }}</p>{% endif %}
+  </article>
+</div>
+<script defer src="{{ '/assets/js/dimers.js' | relative_url }}"></script>

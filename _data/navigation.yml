@@ -23,9 +23,6 @@ main:
 #  - title: "Blog Posts"
 #   url: /year-archive/
     
-  - title: "CV/Resume"
-    url: /resume/
-
   - title: "Notes"
     url: /note/
     

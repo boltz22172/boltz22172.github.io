@@ -1,0 +1,4 @@
+{%- comment -%} Links of the paper in `include.post`: journal, then preprint. {%- endcomment -%}
+{%- assign p = include.post -%}
+{%- if p.doi %}<a href="https://doi.org/{{ p.doi }}"><em>{{ p.venue }}</em> {{ p.reference }} ({{ p.date | date: "%Y" }})</a>{% endif %}
+{% if p.arxiv %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv:{{ p.arxiv }}{% unless p.doi %} ({{ p.date | date: "%Y" }}){% endunless %}</a>{% endif %}

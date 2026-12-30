@@ -1,0 +1,23 @@
+# Education cards on the home page, top to bottom.
+# art: a drawing in _includes/art; color / color_dark: its colour in light and dark mode.
+
+- school: "Massachusetts Institute of Technology"
+  degree: "Ph.D. in Physics"
+  dates: "September 2026 – Present"
+  art: mit.svg
+  color: "#750014"
+  color_dark: "#e39aa6"
+
+- school: "Cornell University"
+  degree: "Exchange student in Physics"
+  dates: "August 2024 – December 2024"
+  art: cornell.svg
+  color: "#b31b1b"
+  color_dark: "#f0a19a"
+
+- school: "Tsinghua University"
+  degree: "B.S. in Fundamental Science of Mathematics and Physics"
+  dates: "September 2022 – June 2026"
+  art: tsinghua.svg
+  color: "#660874"
+  color_dark: "#d3a8de"
